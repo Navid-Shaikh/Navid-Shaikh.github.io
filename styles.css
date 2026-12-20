@@ -540,25 +540,62 @@ body.xray-active .xray-overlay-tag {
   color: var(--ink-light);
 }
 
+.role-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.04em 0.32em;
+  margin: 0 0.06em;
+  border-radius: 14px;
+  background: linear-gradient(120deg, rgba(230, 46, 107, 0.14), rgba(107, 127, 215, 0.12), rgba(242, 139, 102, 0.14));
+  border: 1px solid rgba(230, 46, 107, 0.35);
+  box-shadow: 0 0 24px rgba(230, 46, 107, 0.16);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.role-stage.pulse-bg {
+  border-color: var(--amber-glow);
+  box-shadow: 0 0 36px rgba(242, 139, 102, 0.42), inset 0 0 20px rgba(230, 46, 107, 0.25);
+}
+
+.role-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(242, 139, 102, 0.38) 50%, transparent 100%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.role-stage.pulse-bg .role-sheen {
+  animation: sheenSweep 0.65s var(--ease-fs) forwards;
+}
+
+@keyframes sheenSweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+
 .hl-lime {
+  position: relative;
+  z-index: 1;
   color: var(--crimson);
   text-shadow: 0 0 28px rgba(230, 46, 107, 0.42);
   display: inline-block;
-  vertical-align: bottom;
-  transition: transform 0.38s var(--ease-fs), opacity 0.32s ease, filter 0.32s ease;
+  white-space: nowrap;
+  transition: transform 0.42s var(--ease-fs), opacity 0.34s ease;
   will-change: transform, opacity;
 }
 
 .hl-lime.role-exit {
   opacity: 0;
-  transform: translateY(-14px);
-  filter: blur(5px);
+  transform: translateX(-105%);
 }
 
 .hl-lime.role-enter {
   opacity: 0;
-  transform: translateY(14px);
-  filter: blur(5px);
+  transform: translateX(105%);
   transition: none;
 }
 

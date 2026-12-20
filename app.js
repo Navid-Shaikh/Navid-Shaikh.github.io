@@ -735,6 +735,7 @@
 
   function initRoleScramble() {
     const el = document.getElementById("scrambleRole");
+    const stage = document.getElementById("roleStage");
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const phrases = ["data analytics", "AI & data science", "SQL & Power BI", "cybersecurity"];
@@ -743,6 +744,7 @@
     setInterval(() => {
       if (document.hidden) return;
       el.classList.add("role-exit");
+      if (stage) stage.classList.add("pulse-bg");
 
       setTimeout(() => {
         idx = (idx + 1) % phrases.length;
@@ -755,7 +757,11 @@
             el.classList.remove("role-enter");
           });
         });
-      }, 320);
+
+        setTimeout(() => {
+          if (stage) stage.classList.remove("pulse-bg");
+        }, 650);
+      }, 360);
     }, 3200);
   }
 
