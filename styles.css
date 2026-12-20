@@ -543,6 +543,9 @@ body.xray-active .xray-overlay-tag {
 .hl-lime {
   color: var(--crimson);
   text-shadow: 0 0 28px rgba(230, 46, 107, 0.42);
+  display: inline-block;
+  min-width: 11.5ch;
+  vertical-align: bottom;
 }
 
 .hl-lilac {

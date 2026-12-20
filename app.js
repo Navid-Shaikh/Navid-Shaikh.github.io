@@ -738,15 +738,20 @@
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const phrases = ["data analytics", "AI & data science", "SQL & Power BI", "cybersecurity"];
-    const chars = "!<>-_\\/[]{}—=+*^?#";
+    const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
     let idx = 0;
+    let frameTimer = null;
 
     setInterval(() => {
+      if (document.hidden) return;
+      if (frameTimer) clearInterval(frameTimer);
+
       idx = (idx + 1) % phrases.length;
       const target = phrases[idx];
       let frame = 0;
-      const total = 18;
-      const interval = setInterval(() => {
+      const total = 16;
+
+      frameTimer = setInterval(() => {
         el.textContent = target
           .split("")
           .map((ch, i) => {
@@ -758,9 +763,10 @@
         frame++;
         if (frame > total) {
           el.textContent = target;
-          clearInterval(interval);
+          clearInterval(frameTimer);
+          frameTimer = null;
         }
-      }, 32);
+      }, 30);
     }, 3400);
   }
 
