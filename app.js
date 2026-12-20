@@ -700,6 +700,56 @@
     });
   }
 
+  function initSmoothNavigation() {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const headerHeight = 76;
+
+    function smoothScrollTo(targetY, duration = 850) {
+      if (prefersReduced) {
+        window.scrollTo(0, targetY);
+        return;
+      }
+
+      const startY = window.scrollY;
+      const diff = targetY - startY;
+      const startTime = performance.now();
+
+      function easeInOutQuart(t) {
+        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      }
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        window.scrollTo(0, startY + diff * easeInOutQuart(progress));
+        if (progress < 1) requestAnimationFrame(step);
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href === "#") return;
+        const targetEl = document.querySelector(href);
+        if (!targetEl) return;
+
+        e.preventDefault();
+        const rect = targetEl.getBoundingClientRect();
+        const targetY = href === "#top" ? 0 : Math.max(0, rect.top + window.scrollY - headerHeight);
+        smoothScrollTo(targetY, 880);
+
+        if (href !== "#top") {
+          targetEl.classList.remove("section-arrive");
+          void targetEl.offsetWidth;
+          targetEl.classList.add("section-arrive");
+          setTimeout(() => targetEl.classList.remove("section-arrive"), 1150);
+        }
+      });
+    });
+  }
+
   function initUIHelpers() {
     const navToggle = document.getElementById("navToggle");
     const navLinks = document.getElementById("navLinks");
@@ -1159,6 +1209,7 @@
   initProjectFilters();
   initCaseModal();
   initTerminalModal();
+  initSmoothNavigation();
   initUIHelpers();
   initHeroCanvas();
   initCustomCursor();
