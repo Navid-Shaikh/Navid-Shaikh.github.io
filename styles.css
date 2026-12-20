@@ -544,6 +544,8 @@ body.xray-active .xray-overlay-tag {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: min(100%, 10.2em);
   overflow: hidden;
   vertical-align: bottom;
   padding: 0.04em 0.32em;
