@@ -745,15 +745,17 @@ body.xray-active .xray-overlay-tag {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 268px;
-  min-height: 310px;
-  padding: 1.65rem 1.45rem;
+  width: 245px;
+  min-height: 270px;
+  padding: 1.65rem 1.35rem;
   border-radius: 24px;
   background: linear-gradient(155deg, #1b1226 0%, #0d0814 100%);
   border: 1.5px solid rgba(246, 238, 242, 0.14);
   box-shadow: 0 26px 60px rgba(0, 0, 0, 0.72);
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   justify-content: space-between;
   cursor: pointer;
   transition: transform 0.72s var(--ease-fs), opacity 0.6s ease, border-color 0.45s ease, box-shadow 0.45s ease;
@@ -877,22 +879,44 @@ body.xray-active .xray-overlay-tag {
     display: none;
   }
 
+  .hero-stage-section {
+    min-height: auto;
+    padding: 1.75rem 0 0;
+  }
+
   .hero-stage-arena {
-    height: 360px;
+    height: 290px;
+    margin: 0.5rem 0 1rem;
   }
 
   .stage-card {
-    width: 225px;
-    min-height: 270px;
-    padding: 1.3rem 1.15rem;
+    width: 184px;
+    min-height: 215px;
+    padding: 1.15rem 0.9rem;
+    border-radius: 18px;
+  }
+
+  .stage-card-icon {
+    font-size: 1.9rem;
+    margin: 0.25rem 0;
+  }
+
+  .stage-card h3 {
+    font-size: 1.12rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .stage-card-pill {
+    font-size: 0.64rem;
+    padding: 0.26rem 0.55rem;
   }
 
   .stage-card[data-pos="left"] {
-    transform: translate(calc(-50% - 150px), -44%) scale(0.72) rotate(-9deg);
+    transform: translate(calc(-50% - 116px), -44%) scale(0.75) rotate(-8deg);
   }
 
   .stage-card[data-pos="right"] {
-    transform: translate(calc(-50% + 150px), -44%) scale(0.72) rotate(9deg);
+    transform: translate(calc(-50% + 116px), -44%) scale(0.75) rotate(8deg);
   }
 
   .stage-bottom-bar {
