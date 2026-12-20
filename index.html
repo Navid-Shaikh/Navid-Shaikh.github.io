@@ -367,6 +367,40 @@
     </div>
   </div>
 
+  <!-- Floating Ask Naveed AI Copilot Button -->
+  <button class="ai-fab interactive-target" id="aiFabBtn" type="button" aria-label="Ask Naveed AI">
+    <span class="ai-spark">✦</span>
+    <span>Ask Naveed AI</span>
+  </button>
+
+  <!-- Ask Naveed AI Copilot Drawer -->
+  <aside class="ai-drawer" id="aiDrawer" aria-hidden="true" aria-label="Ask Naveed AI Copilot">
+    <div class="ai-drawer-header">
+      <div class="ai-drawer-title">
+        <span class="ai-spark">✦</span>
+        <div>
+          <strong>Naveed AI Copilot</strong>
+          <span class="mono ai-sub">Trained on Naveed's Projects &amp; CV</span>
+        </div>
+      </div>
+      <button class="terminal-close-btn interactive-target" id="closeAiBtn" type="button">Close</button>
+    </div>
+
+    <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
+
+    <div class="ai-suggestions" id="aiSuggestions">
+      <button type="button" class="ai-chip" data-q="Why hire Naveed for Data Analytics?">Why hire for DA?</button>
+      <button type="button" class="ai-chip" data-q="Tell me about Infostack PM role">Infostack PM role</button>
+      <button type="button" class="ai-chip" data-q="Explain his AI & CV projects">AI &amp; CV projects</button>
+      <button type="button" class="ai-chip" data-q="What is his Cybersecurity plan?">Cybersecurity plan</button>
+    </div>
+
+    <form class="ai-input-row" id="aiForm" autocomplete="off">
+      <input type="text" id="aiInput" class="ai-input" placeholder="Ask about skills, CGPA, projects..." />
+      <button type="submit" class="ai-send-btn interactive-target">Ask →</button>
+    </form>
+  </aside>
+
   <!-- Interactive Terminal Drawer / Modal -->
   <div class="terminal-modal" id="terminalModal" aria-hidden="true">
     <div class="terminal-backdrop" id="terminalBackdrop"></div>

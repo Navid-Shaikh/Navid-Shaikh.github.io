@@ -750,6 +750,150 @@
     });
   }
 
+  function initAiCopilot() {
+    const fab = document.getElementById("aiFabBtn");
+    const drawer = document.getElementById("aiDrawer");
+    const closeBtn = document.getElementById("closeAiBtn");
+    const messages = document.getElementById("aiMessages");
+    const form = document.getElementById("aiForm");
+    const input = document.getElementById("aiInput");
+    const chips = document.querySelectorAll(".ai-chip");
+
+    if (!fab || !drawer || !messages || !form || !input) return;
+
+    let welcomed = false;
+
+    function resolveAnswer(q) {
+      const s = q.toLowerCase();
+      if (s.includes("infostack") || s.includes("pm") || s.includes("manager") || s.includes("experience")) {
+        return {
+          text: "Naveed is currently a Project Manager at Infostack Software Development Training and Research Centre in Solapur. He coordinates software delivery timelines, mentors trainees on Python/SQL/Web builds, and bridges technical execution with research goals.",
+          link: "#journey",
+          linkLabel: "View Experience →"
+        };
+      }
+      if (s.includes("cyber") || s.includes("security") || s.includes("burp") || s.includes("owasp") || s.includes("roadmap")) {
+        return {
+          text: "While Naveed's primary career focus is Data Analytics, he is actively pursuing an 8-week (56-hour) Web App Penetration Testing roadmap—covering HTTP & Burp Suite, SQLi, XSS, IDOR, OWASP Juice Shop, and an upcoming Python Security Log Analyzer.",
+          link: "#goals",
+          linkLabel: "See Cyber Roadmap →"
+        };
+      }
+      if (s.includes("ai") || s.includes("diabetes") || s.includes("pose") || s.includes("vision") || s.includes("cv")) {
+        return {
+          text: "On the AI & Engineering side, Naveed built an AI-Based Diabetes Risk Prediction system (B.Tech capstone) and a real-time Human Pose Estimation Project in Python for exercise posture tracking.",
+          link: "#work",
+          linkLabel: "Inspect Projects →"
+        };
+      }
+      if (s.includes("data") || s.includes("da") || s.includes("sql") || s.includes("power") || s.includes("hire")) {
+        return {
+          text: "Naveed combines a B.Tech in AI & Data Science (7.0 CGPA, Aug 2026) with hands-on Python (Pandas, NumPy, Matplotlib), SQL, and Power BI dashboarding—plus real leadership experience as a PM at Infostack.",
+          link: "#work",
+          linkLabel: "Explore Data Work →"
+        };
+      }
+      if (s.includes("cgpa") || s.includes("btech") || s.includes("college") || s.includes("edu")) {
+        return {
+          text: "Naveed completed his B.Tech in Artificial Intelligence & Data Science from N.K. Orchid College of Engineering & Technology, Solapur in August 2026 with a 7.0 CGPA.",
+          link: "#journey",
+          linkLabel: "View Education →"
+        };
+      }
+      if (s.includes("contact") || s.includes("email") || s.includes("linkedin") || s.includes("github")) {
+        return {
+          text: `You can reach Naveed at ${data.profile.email}, check his code on GitHub (@Navid-Shaikh), or connect on LinkedIn.`,
+          link: "#contact",
+          linkLabel: "Go to Contact →"
+        };
+      }
+      return {
+        text: "Naveed Mohd Hanif Shaikh is a B.Tech AI & Data Science graduate (7.0 CGPA) and Project Manager at Infostack, building his career in Data Analytics while learning Cybersecurity. Ask me about his Infostack PM role, Power BI/SQL work, AI projects, or Cyber roadmap!",
+        link: "#work",
+        linkLabel: "Explore Selected Work →"
+      };
+    }
+
+    function addUserMsg(text) {
+      const div = document.createElement("div");
+      div.className = "ai-msg ai-msg-user";
+      div.textContent = text;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function streamBotMsg(reply) {
+      const div = document.createElement("div");
+      div.className = "ai-msg ai-msg-bot";
+      const span = document.createElement("span");
+      div.appendChild(span);
+      messages.appendChild(div);
+
+      const words = reply.text.split(" ");
+      let i = 0;
+      const timer = setInterval(() => {
+        span.textContent += (i === 0 ? "" : " ") + words[i];
+        i++;
+        messages.scrollTop = messages.scrollHeight;
+        if (i >= words.length) {
+          clearInterval(timer);
+          if (reply.link) {
+            const a = document.createElement("a");
+            a.className = "ai-action-link";
+            a.href = reply.link;
+            a.textContent = reply.linkLabel;
+            a.addEventListener("click", () => {
+              drawer.classList.remove("open");
+              drawer.setAttribute("aria-hidden", "true");
+            });
+            div.appendChild(document.createElement("br"));
+            div.appendChild(a);
+            messages.scrollTop = messages.scrollHeight;
+          }
+        }
+      }, 28);
+    }
+
+    function ask(query) {
+      const q = query.trim();
+      if (!q) return;
+      addUserMsg(q);
+      const reply = resolveAnswer(q);
+      setTimeout(() => streamBotMsg(reply), 180);
+    }
+
+    fab.addEventListener("click", () => {
+      const isOpen = drawer.classList.toggle("open");
+      drawer.setAttribute("aria-hidden", String(!isOpen));
+      if (isOpen && !welcomed) {
+        welcomed = true;
+        streamBotMsg({
+          text: "Hi! I'm Naveed's AI Copilot. Ask me anything about his Data Analytics work, Infostack PM role, B.Tech AI & DS degree, or Cybersecurity roadmap."
+        });
+      }
+      if (isOpen) setTimeout(() => input.focus(), 80);
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        drawer.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+      });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      ask(input.value);
+      input.value = "";
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        ask(chip.getAttribute("data-q"));
+      });
+    });
+  }
+
   function initUIHelpers() {
     const navToggle = document.getElementById("navToggle");
     const navLinks = document.getElementById("navLinks");
@@ -1209,6 +1353,7 @@
   initProjectFilters();
   initCaseModal();
   initTerminalModal();
+  initAiCopilot();
   initSmoothNavigation();
   initUIHelpers();
   initHeroCanvas();
