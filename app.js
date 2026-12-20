@@ -733,36 +733,81 @@
     }
   }
 
-  function initRoleScramble() {
-    const el = document.getElementById("scrambleRole");
-    const stage = document.getElementById("roleStage");
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function initHeroStage() {
+    const hero = document.getElementById("heroSection");
+    const cards = Array.from(document.querySelectorAll("#stageCardsTrack .stage-card"));
+    const line1 = document.getElementById("backdropLine1");
+    const line2 = document.getElementById("backdropLine2");
+    const traitsEl = document.getElementById("stageTraits");
+    const prevBtn = document.getElementById("stagePrevBtn");
+    const nextBtn = document.getElementById("stageNextBtn");
+    const pauseBtn = document.getElementById("stagePauseBtn");
 
-    const phrases = ["data analytics", "AI & data science", "SQL & Power BI", "cybersecurity"];
-    let idx = 0;
+    if (!hero || !cards.length) return;
 
-    setInterval(() => {
-      if (document.hidden) return;
-      el.classList.add("role-exit");
-      if (stage) stage.classList.add("pulse-bg");
+    const states = [
+      { theme: "data", w1: "DATA", w2: "NOIR", traits: ["Python & Pandas", "SQL Queries", "Power BI"] },
+      { theme: "pm", w1: "LEAD", w2: "SHIP", traits: ["Infostack PM", "Team Delivery", "Mentoring"] },
+      { theme: "ai", w1: "AI &", w2: "VISION", traits: ["ML Models", "Pose Tracking", "7.0 CGPA"] },
+      { theme: "cyber", w1: "CYBER", w2: "TRACK", traits: ["Burp Suite", "OWASP Top 10", "Nmap Labs"] }
+    ];
 
-      setTimeout(() => {
-        idx = (idx + 1) % phrases.length;
-        el.textContent = phrases[idx];
-        el.classList.remove("role-exit");
-        el.classList.add("role-enter");
+    let active = 0;
+    let paused = false;
 
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            el.classList.remove("role-enter");
-          });
-        });
+    function updateStage() {
+      const total = cards.length;
+      cards.forEach((card, i) => {
+        const diff = (i - active + total) % total;
+        if (diff === 0) card.setAttribute("data-pos", "center");
+        else if (diff === 1) card.setAttribute("data-pos", "right");
+        else if (diff === total - 1) card.setAttribute("data-pos", "left");
+        else card.setAttribute("data-pos", "back");
+      });
 
-        setTimeout(() => {
-          if (stage) stage.classList.remove("pulse-bg");
-        }, 650);
-      }, 360);
-    }, 3200);
+      const st = states[active];
+      hero.setAttribute("data-theme", st.theme);
+      if (line1) line1.textContent = st.w1;
+      if (line2) line2.textContent = st.w2;
+      if (traitsEl) {
+        traitsEl.innerHTML = st.traits.map((t) => `<span class="trait-chip">${escapeHtml(t)}</span>`).join("");
+      }
+    }
+
+    function next() {
+      active = (active + 1) % cards.length;
+      updateStage();
+    }
+
+    function prev() {
+      active = (active - 1 + cards.length) % cards.length;
+      updateStage();
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", prev);
+    if (nextBtn) nextBtn.addEventListener("click", next);
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", () => {
+        paused = !paused;
+        pauseBtn.textContent = paused ? "Play" : "Pause";
+        pauseBtn.classList.toggle("active", paused);
+      });
+    }
+
+    cards.forEach((card, i) => {
+      card.addEventListener("click", () => {
+        active = i;
+        updateStage();
+      });
+    });
+
+    updateStage();
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(() => {
+        if (!paused && !document.hidden) next();
+      }, 3600);
+    }
   }
 
   function initPlayground() {
@@ -1117,7 +1162,7 @@
   initUIHelpers();
   initHeroCanvas();
   initCustomCursor();
-  initRoleScramble();
+  initHeroStage();
   initPlayground();
   initXrayMode();
   initSkillConstellation();

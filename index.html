@@ -70,30 +70,84 @@
   </div>
 
   <main id="top">
-    <!-- Hero: Interactive Canvas + Bold Editorial Statement -->
-    <section class="hero-section" id="heroSection">
+    <!-- Hero: 3D Arc Spotlight Stage (Inspired by Pop Box) -->
+    <section class="hero-section hero-stage-section" id="heroSection" data-theme="data">
       <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
+      <div class="stage-grid-floor" aria-hidden="true"></div>
 
-      <div class="container hero-container">
-        <div class="hero-eyebrow reveal-hero">
-          <span class="dot-live"></span>
-          <span id="statusBadge">Project Manager @ Infostack • Open to Data Analyst Roles</span>
+      <div class="container stage-container">
+        <div class="stage-top-bar reveal-hero">
+          <div class="hero-eyebrow" style="margin-bottom: 0;">
+            <span class="dot-live"></span>
+            <span id="statusBadge">Project Manager @ Infostack • Open to Data Analyst Roles</span>
+          </div>
+          <p class="stage-intro-note">
+            B.Tech AI &amp; DS (Aug 2026 • 7.0 CGPA)<br />
+            Data Analytics, Leadership &amp; Cyber.
+          </p>
         </div>
 
-        <h1 class="hero-headline reveal-hero">
-          Bridging <span class="role-stage" id="roleStage"><span class="role-sheen" aria-hidden="true"></span><span class="hl-lime" id="scrambleRole">data analytics</span></span> with <span class="hl-lilac">project leadership</span>. Turning raw complexity into clear decisions.
-        </h1>
+        <!-- Giant Stacked Backdrop Text + 3D Curved Card Stage -->
+        <div class="hero-stage-arena">
+          <div class="stage-backdrop-text" id="stageBackdropText" aria-hidden="true">
+            <span id="backdropLine1">DATA</span>
+            <span id="backdropLine2">NOIR</span>
+          </div>
 
-        <div class="hero-bottom reveal-hero">
-          <p class="hero-sub" id="heroTagline"></p>
-          <div class="hero-cta-group">
-            <a href="#work" class="btn-pill btn-lime btn-lg interactive-target">
+          <div class="stage-cards-track" id="stageCardsTrack">
+            <!-- Card 0: Data Analytics -->
+            <article class="stage-card interactive-target" data-idx="0">
+              <div class="stage-card-badge mono">01 // PRIMARY</div>
+              <div class="stage-card-icon">📊</div>
+              <h3>Data Analytics</h3>
+              <p>Python, SQL &amp; Power BI dashboards turning raw tables into clear decisions.</p>
+              <span class="stage-card-pill mono">Pandas • SQL • BI</span>
+            </article>
+
+            <!-- Card 1: Infostack PM -->
+            <article class="stage-card interactive-target" data-idx="1">
+              <div class="stage-card-badge mono">02 // LEADERSHIP</div>
+              <div class="stage-card-icon">⚡</div>
+              <h3>Project Manager</h3>
+              <p>Leading dev training, milestones &amp; research delivery at Infostack Centre.</p>
+              <span class="stage-card-pill mono">Infostack • Solapur</span>
+            </article>
+
+            <!-- Card 2: AI & Comp Vision -->
+            <article class="stage-card interactive-target" data-idx="2">
+              <div class="stage-card-badge mono">03 // ENGINEERING</div>
+              <div class="stage-card-icon">🧠</div>
+              <h3>AI &amp; Vision</h3>
+              <p>ML Diabetes Risk Prediction &amp; real-time Human Pose Estimation in Python.</p>
+              <span class="stage-card-pill mono">ML • DL • OpenCV</span>
+            </article>
+
+            <!-- Card 3: Cybersecurity -->
+            <article class="stage-card interactive-target" data-idx="3">
+              <div class="stage-card-badge mono">04 // LEARNING</div>
+              <div class="stage-card-icon">🛡️</div>
+              <h3>Cybersecurity</h3>
+              <p>8-week Web Pentesting roadmap: Burp Suite, SQLi, XSS &amp; OWASP Juice Shop.</p>
+              <span class="stage-card-pill mono">Burp • Nmap • OWASP</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Bottom Stage Controls + Dynamic Trait Pills (Like Pop Box Footer) -->
+        <div class="stage-bottom-bar reveal-hero">
+          <div class="stage-controls">
+            <button type="button" class="stage-ctrl-btn interactive-target" id="stagePrevBtn">← Prev</button>
+            <button type="button" class="stage-ctrl-btn interactive-target" id="stageNextBtn">Next →</button>
+            <button type="button" class="stage-ctrl-btn interactive-target" id="stagePauseBtn">Pause</button>
+          </div>
+
+          <div class="stage-traits" id="stageTraits"></div>
+
+          <div class="stage-cta-right">
+            <a href="#work" class="btn-pill btn-lime interactive-target">
               <span class="btn-bg"></span>
-              <span class="btn-label">Explore My Work</span>
-            </a>
-            <a id="githubBtn" href="https://github.com/Navid-Shaikh" target="_blank" rel="noopener noreferrer" class="btn-pill btn-outline-light btn-lg interactive-target">
-              GitHub ↗
+              <span class="btn-label">Explore Work ↓</span>
             </a>
           </div>
         </div>
