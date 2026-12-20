@@ -544,8 +544,22 @@ body.xray-active .xray-overlay-tag {
   color: var(--crimson);
   text-shadow: 0 0 28px rgba(230, 46, 107, 0.42);
   display: inline-block;
-  min-width: 11.5ch;
   vertical-align: bottom;
+  transition: transform 0.38s var(--ease-fs), opacity 0.32s ease, filter 0.32s ease;
+  will-change: transform, opacity;
+}
+
+.hl-lime.role-exit {
+  opacity: 0;
+  transform: translateY(-14px);
+  filter: blur(5px);
+}
+
+.hl-lime.role-enter {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(5px);
+  transition: none;
 }
 
 .hl-lilac {

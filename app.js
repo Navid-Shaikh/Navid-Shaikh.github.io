@@ -738,36 +738,25 @@
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const phrases = ["data analytics", "AI & data science", "SQL & Power BI", "cybersecurity"];
-    const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
     let idx = 0;
-    let frameTimer = null;
 
     setInterval(() => {
       if (document.hidden) return;
-      if (frameTimer) clearInterval(frameTimer);
+      el.classList.add("role-exit");
 
-      idx = (idx + 1) % phrases.length;
-      const target = phrases[idx];
-      let frame = 0;
-      const total = 16;
+      setTimeout(() => {
+        idx = (idx + 1) % phrases.length;
+        el.textContent = phrases[idx];
+        el.classList.remove("role-exit");
+        el.classList.add("role-enter");
 
-      frameTimer = setInterval(() => {
-        el.textContent = target
-          .split("")
-          .map((ch, i) => {
-            if (ch === " ") return " ";
-            if (i < (frame / total) * target.length) return ch;
-            return chars[Math.floor(Math.random() * chars.length)];
-          })
-          .join("");
-        frame++;
-        if (frame > total) {
-          el.textContent = target;
-          clearInterval(frameTimer);
-          frameTimer = null;
-        }
-      }, 30);
-    }, 3400);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            el.classList.remove("role-enter");
+          });
+        });
+      }, 320);
+    }, 3200);
   }
 
   function initPlayground() {
