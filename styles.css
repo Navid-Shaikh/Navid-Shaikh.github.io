@@ -203,7 +203,8 @@ body {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
+  white-space: nowrap;
   text-decoration: none;
   color: var(--ink-light);
   font-weight: 700;
@@ -251,6 +252,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
   padding: 0.65rem 1.35rem;
   border-radius: 999px;
   font-size: 0.88rem;
@@ -391,11 +393,11 @@ body.xray-active .xray-overlay-tag {
 /* Interactive Skill Constellation Canvas */
 .constellation-wrap {
   position: relative;
-  height: 360px;
+  height: 340px;
   background: radial-gradient(circle at 50% 50%, rgba(107, 127, 215, 0.1), rgba(7, 5, 10, 0.9));
   border: 1px solid var(--border-noir);
-  border-radius: 20px;
-  margin-bottom: 2.25rem;
+  border-radius: 20px 20px 0 0;
+  border-bottom: none;
   overflow: hidden;
 }
 
@@ -411,20 +413,15 @@ body.xray-active .xray-overlay-tag {
 }
 
 .constellation-tooltip {
-  position: absolute;
-  bottom: 14px;
-  left: 16px;
-  right: 16px;
-  max-width: 520px;
-  background: rgba(7, 5, 10, 0.88);
+  background: rgba(16, 10, 24, 0.95);
   border: 1px solid var(--border-crimson);
-  border-radius: 10px;
-  padding: 0.65rem 1rem;
-  font-size: 0.78rem;
+  border-radius: 0 0 16px 16px;
+  padding: 0.85rem 1.15rem;
+  font-size: 0.8rem;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  pointer-events: none;
+  margin-bottom: 2.25rem;
 }
 
 .constellation-tooltip strong {
@@ -716,6 +713,8 @@ body.xray-active .xray-overlay-tag {
   align-items: center;
   justify-content: center;
   margin: 0.75rem 0;
+  overflow: hidden;
+  touch-action: pan-y;
 }
 
 .stage-backdrop-text {
@@ -902,38 +901,41 @@ body.xray-active .xray-overlay-tag {
   }
 
   .hero-stage-arena {
-    height: 290px;
-    margin: 0.5rem 0 1rem;
+    height: 270px;
+    margin: 0.35rem 0 0.85rem;
   }
 
   .stage-card {
-    width: 184px;
+    width: 236px;
     min-height: 215px;
-    padding: 1.15rem 0.9rem;
+    padding: 1.2rem 1rem;
     border-radius: 18px;
   }
 
   .stage-card-icon {
-    font-size: 1.9rem;
+    font-size: 1.95rem;
     margin: 0.25rem 0;
   }
 
   .stage-card h3 {
-    font-size: 1.12rem;
+    font-size: 1.18rem;
     margin-bottom: 0.35rem;
   }
 
   .stage-card-pill {
-    font-size: 0.64rem;
-    padding: 0.26rem 0.55rem;
+    font-size: 0.68rem;
+    padding: 0.28rem 0.65rem;
+    white-space: nowrap;
   }
 
   .stage-card[data-pos="left"] {
-    transform: translate(calc(-50% - 116px), -44%) scale(0.75) rotate(-8deg);
+    transform: translate(calc(-50% - 170px), -44%) scale(0.74) rotate(-7deg);
+    opacity: 0.5;
   }
 
   .stage-card[data-pos="right"] {
-    transform: translate(calc(-50% + 116px), -44%) scale(0.75) rotate(8deg);
+    transform: translate(calc(-50% + 170px), -44%) scale(0.74) rotate(7deg);
+    opacity: 0.5;
   }
 
   .stage-bottom-bar {
@@ -1933,8 +1935,18 @@ body.xray-active .xray-overlay-tag {
   .ai-fab {
     right: 14px;
     bottom: 14px;
-    padding: 0.68rem 1rem;
-    font-size: 0.8rem;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.78rem;
+  }
+
+  .ai-fab-label {
+    display: none;
+  }
+
+  .ai-fab::after {
+    content: "AI";
+    font-family: var(--font-mono);
+    font-weight: 700;
   }
 
   .ai-drawer {
@@ -2223,35 +2235,85 @@ body.xray-active .xray-overlay-tag {
 
 @media (max-width: 560px) {
   .container {
-    padding: 0 1.15rem;
+    padding: 0 1rem;
   }
 
-  .brand span:last-child {
-    font-size: 0.84rem;
+  .header-inner {
+    height: 64px;
+  }
+
+  .brand {
+    font-size: 0.82rem;
+    gap: 0.45rem;
+  }
+
+  .header-actions {
+    gap: 0.45rem;
   }
 
   .header-actions .btn-lime {
     display: none;
   }
 
-  .btn-xray {
-    padding: 0.45rem 0.75rem;
-    font-size: 0.72rem;
-  }
-
-  .constellation-wrap {
-    height: 300px;
-  }
-
+  .btn-xray,
   .btn-shell {
-    padding: 0.5rem 0.9rem;
-    font-size: 0.75rem;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.7rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    padding: 0.35rem 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .playground-tabs {
+    width: 100%;
+  }
+
+  .pg-tab {
+    flex: 1;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    padding: 0.45rem 0.65rem;
+    text-align: center;
+  }
+
+  .pg-data-grid {
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .sql-btn {
+    font-size: 0.7rem;
+    padding: 0.65rem 0.8rem;
   }
 
   .ed-project-card .card-content-pad,
   .journey-card,
   .goal-card {
-    padding: 1.45rem;
+    padding: 1.35rem;
+  }
+
+  .ed-card-top {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cta-buttons .btn-pill {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    font-size: 0.82rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .site-footer {
+    padding: 1.75rem 0 5rem;
+  }
+
+  .constellation-wrap {
+    height: 270px;
   }
 
   .terminal-body {

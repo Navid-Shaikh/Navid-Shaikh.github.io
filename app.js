@@ -995,9 +995,36 @@
       });
     });
 
+    // Touch-swipe on mobile without blocking vertical page scroll
+    const track = document.getElementById("stageCardsTrack");
+    if (track) {
+      let startX = 0;
+      let startY = 0;
+      track.addEventListener(
+        "touchstart",
+        (e) => {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      track.addEventListener(
+        "touchend",
+        (e) => {
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) next();
+            else prev();
+          }
+        },
+        { passive: true }
+      );
+    }
+
     updateStage();
 
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (window.innerWidth > 768 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setInterval(() => {
         if (!paused && !document.hidden) next();
       }, 3600);
@@ -1213,16 +1240,19 @@
     function initPositions() {
       w = canvas.width = canvas.offsetWidth;
       h = canvas.height = canvas.offsetHeight;
+      const mobileScale = w < 520 ? 0.82 : 1;
       nodes = nodeSpecs.map((spec, i) => {
+        const r = Math.round(spec.r * mobileScale);
         const angle = (i / nodeSpecs.length) * Math.PI * 2;
-        const radX = Math.min(w * 0.34, 240);
-        const radY = Math.min(h * 0.3, 100);
+        const radX = Math.max(40, Math.min(w * 0.32, 220));
+        const radY = Math.max(35, Math.min(h * 0.32, 95));
         return {
           ...spec,
-          x: w / 2 + Math.cos(angle) * radX,
-          y: h / 2 + Math.sin(angle) * radY,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: (Math.random() - 0.5) * 0.4
+          r,
+          x: Math.max(r + 18, Math.min(w - r - 18, w / 2 + Math.cos(angle) * radX)),
+          y: Math.max(r + 14, Math.min(h - r - 14, h / 2 + Math.sin(angle) * radY)),
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35
         };
       });
     }
@@ -1288,8 +1318,12 @@
           if (a !== dragging) {
             a.x += a.vx;
             a.y += a.vy;
-            if (a.x < a.r + 12 || a.x > w - a.r - 12) a.vx *= -1;
-            if (a.y < a.r + 12 || a.y > h - a.r - 48) a.vy *= -1;
+            const padX = a.r + 18;
+            const padY = a.r + 14;
+            if (a.x < padX) { a.x = padX; a.vx = Math.abs(a.vx); }
+            if (a.x > w - padX) { a.x = w - padX; a.vx = -Math.abs(a.vx); }
+            if (a.y < padY) { a.y = padY; a.vy = Math.abs(a.vy); }
+            if (a.y > h - padY) { a.y = h - padY; a.vy = -Math.abs(a.vy); }
           }
           for (let j = i + 1; j < nodes.length; j++) {
             const b = nodes[j];
